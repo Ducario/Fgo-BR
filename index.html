@@ -40,12 +40,64 @@ h2,h3{color:var(--gold);margin:4px 0 12px}.stats{display:grid;grid-template-colu
 .hex-cell.target{background:#a33e54;border-color:#ff9aaa;color:white}
 .hex-cell.caster{background:#287d70;border-color:#8af0d9;color:white;font-weight:800}
 .hex-cell.path{background:#71529c;border-color:#c4a5ff;color:white}
+.hex-cell.aura{background:#285d58;border-color:#7be0c8;color:#fff;box-shadow:inset 0 0 0 2px #7be0c8}
+.hex-cell.summon{background:#536b36;border-color:#b7e47b;color:#fff}
+.hex-cell.wall{background:#6b536f;border:2px solid #e4b8ff;color:#fff}
+.hex-cell.locked{background:#7b3548;border-color:#ff9aa9;color:#fff}
+.hex-cell.dash{background:#4d6590;border-color:#a9c8ff;color:#fff}
+.hex-cell.target{z-index:1;outline:2px solid #fff;outline-offset:-4px}
+.hex-legend span{display:inline-flex;align-items:center;gap:4px}
+.hex-readout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.hex-readout>div{background:#171f31;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px}
+.hex-readout b{display:block;color:var(--gold);margin-bottom:2px}
+.hex-mode{font-size:12px;color:#d9c28f;border:1px solid #65553b;padding:3px 8px;border-radius:99px}
+@media(max-width:520px){.hex-readout{grid-template-columns:1fr}}
+
 .hex-cell:disabled{opacity:1;cursor:pointer}
 .hex-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:4px 0 8px}
 .hex-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:middle}
 .hex-help{font-size:13px;color:var(--muted);margin:6px 0}
 .hex-open{margin-top:8px}
 @media(max-width:520px){.hex-cell{width:32px;height:30px;flex-basis:32px}.hex-row:nth-child(even){margin-left:18px}.hex-board{padding-left:2px}}
+
+/* Skill/NP live visual effects */
+.hex-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hex-play{background:linear-gradient(135deg,#9b7335,#d4b36b);color:#17131a;border:1px solid #f2d38a;border-radius:9px;padding:9px 13px;font-weight:800}
+.hex-board.fx-playing{isolation:isolate}
+.hex-board.fx-playing .hex-cell{animation-duration:1.15s;animation-iteration-count:2;animation-timing-function:ease-out}
+.hex-board.fx-fire.fx-playing .hex-cell.in-effect,
+.hex-board.fx-fire.fx-playing .hex-cell.target{animation-name:fxFire;box-shadow:0 0 12px #ff7a32,inset 0 0 10px #ffd36a}
+.hex-board.fx-lightning.fx-playing .hex-cell.in-effect,
+.hex-board.fx-lightning.fx-playing .hex-cell.target{animation-name:fxLightning;box-shadow:0 0 15px #7deaff,inset 0 0 10px #e4ffff}
+.hex-board.fx-poison.fx-playing .hex-cell.in-effect,
+.hex-board.fx-poison.fx-playing .hex-cell.aura,
+.hex-board.fx-poison.fx-playing .hex-cell.target{animation-name:fxPoison;box-shadow:0 0 14px #9cff65,inset 0 0 9px #c9ff91}
+.hex-board.fx-holy.fx-playing .hex-cell.in-effect,
+.hex-board.fx-holy.fx-playing .hex-cell.target,
+.hex-board.fx-holy.fx-playing .hex-cell.caster{animation-name:fxHoly;box-shadow:0 0 16px #ffe9a1,inset 0 0 12px #fff}
+.hex-board.fx-shadow.fx-playing .hex-cell.in-effect,
+.hex-board.fx-shadow.fx-playing .hex-cell.target,
+.hex-board.fx-shadow.fx-playing .hex-cell.aura{animation-name:fxShadow;box-shadow:0 0 14px #b68cff,inset 0 0 10px #442b71}
+.hex-board.fx-summon.fx-playing .hex-cell.summon,
+.hex-board.fx-summon.fx-playing .hex-cell.wall{animation-name:fxSummon;box-shadow:0 0 15px #b9ed83,inset 0 0 10px #e9ffc8}
+.hex-board.fx-dash.fx-playing .hex-cell.path,
+.hex-board.fx-dash.fx-playing .hex-cell.dash{animation-name:fxDash;box-shadow:0 0 13px #9bc9ff}
+.hex-board.fx-magic.fx-playing .hex-cell.in-effect,
+.hex-board.fx-magic.fx-playing .hex-cell.target,
+.hex-board.fx-magic.fx-playing .hex-cell.path{animation-name:fxMagic;box-shadow:0 0 15px #c5a5ff,inset 0 0 10px #fff}
+.hex-board.fx-playing .hex-cell.path{animation-delay:calc(var(--step,0)*90ms)}
+.hex-board.fx-playing .hex-cell.in-effect{animation-delay:calc(var(--step,0)*45ms)}
+.hex-cell.fx-hit::after{content:"";position:absolute;inset:3px;border:2px solid rgba(255,255,255,.9);border-radius:50%;animation:fxRing .8s ease-out 2;pointer-events:none}
+@keyframes fxFire{0%{filter:brightness(1);transform:scale(1)}35%{filter:brightness(1.8) saturate(1.7);transform:scale(1.13)}100%{filter:brightness(1);transform:scale(1)}}
+@keyframes fxLightning{0%,100%{filter:brightness(1)}15%{filter:brightness(2.5)}30%{filter:brightness(.8)}48%{filter:brightness(2.2);transform:scale(1.1)}70%{filter:brightness(1)}}
+@keyframes fxPoison{0%{filter:hue-rotate(0) brightness(1)}50%{filter:hue-rotate(35deg) brightness(1.8);transform:scale(1.08)}100%{filter:hue-rotate(0) brightness(1)}}
+@keyframes fxHoly{0%{filter:brightness(1)}50%{filter:brightness(2.1);transform:scale(1.16);box-shadow:0 0 22px #fff4b8}100%{filter:brightness(1);transform:scale(1)}}
+@keyframes fxShadow{0%{filter:brightness(.7)}50%{filter:brightness(1.8) hue-rotate(35deg);transform:scale(1.12)}100%{filter:brightness(.8)}}
+@keyframes fxSummon{0%{transform:scale(.65);opacity:.45}65%{transform:scale(1.18);opacity:1}100%{transform:scale(1)}}
+@keyframes fxDash{0%{filter:brightness(1);transform:scale(.8)}55%{filter:brightness(2);transform:scale(1.16)}100%{filter:brightness(1);transform:scale(1)}}
+@keyframes fxMagic{0%{filter:brightness(1);transform:rotate(0) scale(1)}50%{filter:brightness(2);transform:rotate(8deg) scale(1.14)}100%{filter:brightness(1);transform:rotate(0) scale(1)}}
+@keyframes fxRing{0%{transform:scale(.3);opacity:1}100%{transform:scale(1.6);opacity:0}}
+
 </style></head><body>
 <header><h1>⚔ FGO BR ⚔</h1><p>SỔ TAY LUẬT CHIẾN ĐẤU · DARK EDITION</p>
 <nav><button class="active" data-view="servants">Servant & Skill / NP</button><button data-view="rules">Luật tổng hợp</button><button data-view="search">Tra cứu</button></nav></header>
@@ -74,14 +126,126 @@ function cubeRound(q,r){let x=q,z=r,y=-x-z,rx=Math.round(x),ry=Math.round(y),rz=
 function hexLine(a,b){let A=oddRToAxial(a.c,a.r),B=oddRToAxial(b.c,b.r),n=hexDistance(a,b),out=[];if(!n)return [a];for(let i=0;i<=n;i++){let t=i/n,p=cubeRound(A.q+(B.q-A.q)*t,A.r+(B.r-A.r)*t);let row=p.r,col=p.q+(p.r-(p.r&1))/2;out.push({c:col,r:row})}return out}
 function showHexPreview(servant,index){
  const a=servant.abilities[index],host=$('hexPreviewHost');if(!host)return;
- let rangeMatch=a.effect.match(/phạm vi\s+(\d+)\s*Hex/i)||a.effect.match(/tối đa\s+(\d+)\s*Hex/i);
- let range=rangeMatch?Number(rangeMatch[1]):0;
- let radiusMatch=a.effect.match(/bán kính\s+(\d+)\s*Hex/i),radius=radiusMatch?Number(radiusMatch[1]):0;
- let line=/đường thẳng/i.test(a.effect),self=/bản thân|trong lượt này|tăng \d+ ATK|hồi \d+ HP/i.test(a.effect)&&!rangeMatch;
- let caster={c:4,r:4},target={c:4,r:4};
- host.innerHTML=`<section class="hex-preview"><div class="hex-toolbar"><b>Minh họa vùng ảnh hưởng: ${esc(a.vi)}</b><button id="hexReset">Đặt lại vị trí</button></div><div class="hex-help">${range?`Tầm chọn mục tiêu: ${range} Hex.`:'Hiệu ứng tự thân hoặc không ghi tầm chọn mục tiêu.'} ${radius?`Bán kính ảnh hưởng: ${radius} Hex.`:''} ${line?'Dạng đường thẳng.':''} Chọn một ô trên bản đồ để xem vùng tác động. Vị trí Servant minh họa cố định tại E5.</div><div class="hex-legend"><span><i class="hex-dot" style="background:#287d70"></i>Servant</span><span><i class="hex-dot" style="background:#34496b"></i>Tầm chọn</span><span><i class="hex-dot" style="background:#8d6630"></i>Vùng ảnh hưởng</span><span><i class="hex-dot" style="background:#a33e54"></i>Ô mục tiêu</span><span><i class="hex-dot" style="background:#71529c"></i>Đường đánh</span></div><div class="hex-board" id="hexBoard"></div><div class="hex-help" id="hexStatus"></div></section>`;
- function draw(){let board=$('hexBoard'),status=$('hexStatus');let html='';for(let r=0;r<9;r++){html+='<div class="hex-row">';for(let c=0;c<9;c++){let p={c,r},d=hexDistance(caster,p),dt=hexDistance(target,p),isCaster=d===0,isTarget=target.c===c&&target.r===r,inRange=range>0&&d<=range,effect=self?isCaster:(radius>0?dt<=radius:(line?hexLine(caster,target).some(x=>x.c===c&&x.r===r):isTarget));let cls=isCaster?'caster':isTarget?'target':effect?'in-effect':inRange?'in-range':'';let label=String.fromCharCode(65+c)+(r+1);html+=`<button class="hex-cell ${cls}" data-c="${c}" data-r="${r}" title="${label}" ${self?'disabled':''}>${isCaster?'S':label}</button>`}html+='</div>'}board.innerHTML=html;board.querySelectorAll('.hex-cell:not(:disabled)').forEach(b=>b.onclick=()=>{let p={c:Number(b.dataset.c),r:Number(b.dataset.r)};if(range&&hexDistance(caster,p)>range){status.textContent='Ô này nằm ngoài tầm chọn mục tiêu. Hãy chọn ô trong phạm vi '+range+' Hex.';return}target=p;draw()});status.textContent=self?'Hiệu ứng được minh họa tại ô của Servant (E5).':`Đang chọn mục tiêu ${String.fromCharCode(65+target.c)}${target.r+1}. ${radius?'Vùng màu vàng là bán kính ảnh hưởng.':line?'Các ô màu tím là đường tấn công.':'Ô đỏ là mục tiêu.'}`;}
- $('hexReset').onclick=()=>{target={...caster};draw()};draw();
+ const text=(a.vi+' '+a.effect).toLowerCase();
+ const match=(re)=>{const m=text.match(re);return m?Number(m[1]):0};
+ const range=match(/(?:phạm vi|trong phạm vi|tầm tối đa|tối đa)\s*(\d+)\s*hex/);
+ const radius=match(/bán kính\s*(\d+)\s*hex/);
+ const isLine=/đường thẳng|theo đường thẳng/.test(text);
+ const isDash=/lao theo đường thẳng|di chuyển thêm|lùi tối đa|dịch chuyển|di chuyển đến/.test(text);
+ const isWall=/tường|chướng ngại/.test(text);
+ const isSummon=/triệu hồi|phân thân|golem|binh lính/.test(text);
+ const isTrap=/bẫy|đặt cuộn dây|cuộn dây/.test(text);
+ const isLock=/không thể di chuyển|khóa di chuyển|giảm mov/.test(text);
+ const isSelf=/tăng \d+ atk|hồi \d+ hp|giảm \d+ sát thương|nhận \d+ điện tích|tăng \d+ np|miễn nhiễm|ẩn thân|bộc phát ma lực|săn lùng đại thú/.test(text);
+ const isTargeted=/chọn mục tiêu|chọn đối thủ|chọn nhân vật|chọn vị trí|đặt tại|tạo vùng|tạo sương mù|tạo kim tự tháp|tạo trận pháp/.test(text);
+ const fxType=/điện|sét|lôi|tesla|tia sét/.test(text)?'lightning':
+  /lửa|hỏa|nhiệt|cháy|nắng|mặt trời/.test(text)?'fire':
+  /độc|bẫy độc|sương mù/.test(text)?'poison':
+  /triệu hồi|phân thân|golem|binh lính|tường/.test(text)?'summon':
+  /ẩn thân|bóng tối|nhịp tim ảo tưởng|zabaniya/.test(text)?'shadow':
+  /thánh|kiếm|ánh sáng|ma lực|hồi máu|bảo hộ/.test(text)?'holy':
+  /lao theo|đường thẳng|đẩy lùi|dịch chuyển|di chuyển/.test(text)?'dash':'magic';
+
+ const caster={c:4,r:4};
+ let target={c:4,r:4},mode=isSelf&&!isTargeted?'self':'target';
+ const coord=p=>String.fromCharCode(65+p.c)+(p.r+1);
+ const inBoard=p=>p.c>=0&&p.c<9&&p.r>=0&&p.r<9;
+ function cellsWithin(center,rad){let out=[];for(let r=0;r<9;r++)for(let c=0;c<9;c++){let p={c,r};if(hexDistance(center,p)<=rad)out.push(p)}return out}
+ function lineCells(from,to){return hexLine(from,to).filter(inBoard)}
+ function setTarget(p){target=p;draw()}
+ const rangeLabel=range?`${range} Hex`:'Không ghi tầm chọn';
+ const radiusLabel=radius?`Bán kính ${radius} Hex`:'Không có bán kính';
+ let modeLabel=isSelf&&!isTargeted?'Tự thân':isWall?'Dựng tường':isSummon?'Triệu hồi / đặt vật thể':isTrap?'Đặt bẫy / thiết bị':isDash?'Di chuyển / lao tới':isLine?'Tấn công đường thẳng':radius?'Vùng ảnh hưởng':'Mục tiêu đơn';
+ host.innerHTML=`<section class="hex-preview">
+ <div class="hex-toolbar"><div><b>Minh họa Hex · ${esc(a.vi)}</b><div class="hex-mode">${modeLabel}</div></div><div style="display:flex;gap:6px"><button class="hex-play" id="hexPlay">▶ Phát effect</button><button id="hexReset">Đặt lại</button></div></div>
+ <div class="hex-help"><b>Servant minh họa ở E5.</b> Chọn ô xanh dương để đặt mục tiêu/điểm thi triển. Vùng màu sẽ cập nhật theo ô đã chọn. Đây là mô phỏng phạm vi theo mô tả Skill/NP, không tự thực hiện sát thương hay di chuyển.</div>
+ <div class="hex-legend">
+ <span><i class="hex-dot" style="background:#287d70"></i>Servant</span>
+ <span><i class="hex-dot" style="background:#34496b"></i>Tầm chọn</span>
+ <span><i class="hex-dot" style="background:#8d6630"></i>Vùng ảnh hưởng</span>
+ <span><i class="hex-dot" style="background:#a33e54"></i>Mục tiêu / khóa</span>
+ <span><i class="hex-dot" style="background:#71529c"></i>Đường đánh</span>
+ <span><i class="hex-dot" style="background:#285d58"></i>Vùng duy trì</span>
+ <span><i class="hex-dot" style="background:#536b36"></i>Triệu hồi</span>
+ <span><i class="hex-dot" style="background:#6b536f"></i>Tường</span>
+ </div>
+ <div class="hex-board" id="hexBoard"></div>
+ <div class="hex-readout">
+ <div><b>Tầm sử dụng</b>${rangeLabel}</div>
+ <div><b>Phạm vi ảnh hưởng</b>${radiusLabel}</div>
+ <div><b>Kiểu minh họa</b>${modeLabel}</div>
+ <div><b>Ô đang chọn</b><span id="hexTargetLabel">${coord(target)}</span></div>
+ </div>
+ <div class="hex-help" id="hexStatus" aria-live="polite"></div>
+ </section>`;
+ function draw(){
+  const board=$('hexBoard'),status=$('hexStatus');let out='';
+  const targetDist=hexDistance(caster,target);
+  const selectedLine=lineCells(caster,target);
+  const isSelfMode=mode==='self';
+  const areaCenter=(isSelfMode&&!isTargeted)?caster:target;
+  const area=radius?cellsWithin(areaCenter,radius):[];
+  const lineSet=new Set(selectedLine.map(coord));
+  const areaSet=new Set(area.map(coord));
+  let summonCells=[];
+  if(isSummon){
+    const adj=[{c:target.c+1,r:target.r},{c:target.c-1,r:target.r},{c:target.c,r:target.r+1},{c:target.c,r:target.r-1},{c:target.c+(target.r%2?1:-1),r:target.r+1},{c:target.c+(target.r%2?1:-1),r:target.r-1}];
+    summonCells=adj.filter(inBoard).slice(0,Math.min(3,Math.max(1,match(/tối đa\s*(\d+)/)||1)));
+  }
+  const wallCells=isWall?[target,{c:target.c+1,r:target.r}].filter(inBoard):[];
+  const dashSet=new Set((isDash?lineCells(caster,target):[]).map(coord));
+  for(let r=0;r<9;r++){
+   out+='<div class="hex-row">';
+   for(let c=0;c<9;c++){
+    const p={c,r},key=coord(p),d=hexDistance(caster,p),isCaster=d===0,isTarget=target.c===c&&target.r===r;
+    const inRange=range>0&&d<=range;
+    const inArea=areaSet.has(key),onLine=isLine&&lineSet.has(key),onDash=dashSet.has(key);
+    const isSummonCell=summonCells.some(x=>x.c===c&&x.r===r);
+    const isWallCell=wallCells.some(x=>x.c===c&&x.r===r);
+    let cls='';let label=key;
+    if(isCaster){cls='caster';label='S'}
+    else if(isWallCell){cls='wall';label='W'}
+    else if(isSummonCell){cls='summon';label='+'}
+    else if(isTarget){cls=isLock?'locked':'target';label='T'}
+    else if(onLine){cls='path'}
+    else if(onDash){cls='dash'}
+    else if(inArea){cls=isLock?'locked':isTrap?'aura':'in-effect'}
+    else if(inRange){cls='in-range'}
+    const disabled=isSelfMode&&!isTargeted?'disabled':'';
+    out+=`<button class="hex-cell ${cls}" style="--step:${Math.min(12,d)}" data-c="${c}" data-r="${r}" title="${key}" ${disabled}>${label}</button>`;
+   }
+   out+='</div>';
+  }
+  board.innerHTML=out;
+  board.classList.remove('fx-fire','fx-lightning','fx-poison','fx-summon','fx-shadow','fx-holy','fx-dash','fx-magic','fx-playing');
+  board.classList.add('fx-'+fxType);
+  const play=$('hexPlay');
+  if(play)play.onclick=()=>{
+    board.classList.remove('fx-playing');
+    board.querySelectorAll('.hex-cell').forEach(x=>x.classList.remove('fx-hit'));
+    void board.offsetWidth;
+    board.classList.add('fx-playing');
+    const impact=board.querySelector('.hex-cell.target,.hex-cell.in-effect,.hex-cell.path,.hex-cell.summon');
+    if(impact)impact.classList.add('fx-hit');
+  };
+  board.querySelectorAll('.hex-cell:not(:disabled)').forEach(b=>b.onclick=()=>{
+    const p={c:Number(b.dataset.c),r:Number(b.dataset.r)};
+    if(range&&hexDistance(caster,p)>range){status.textContent=`${coord(p)} ngoài tầm ${range} Hex. Chọn ô gần Servant hơn.`;return}
+    setTarget(p);
+  });
+  $('hexTargetLabel').textContent=coord(target);
+  let desc;
+  if(isSelfMode&&!isTargeted)desc='Hiệu ứng áp dụng lên chính Servant tại E5.';
+  else if(isWall)desc=`Đặt tường tại ${coord(target)} và ô liền kề được đánh dấu W. Đây là vị trí minh họa; chọn ô khác để đổi vị trí tường.`;
+  else if(isSummon)desc=`Điểm triệu hồi tại ${coord(target)}; các ô dấu + là vị trí minh họa cho đơn vị/vật thể được triệu hồi.`;
+  else if(isTrap)desc=`Đặt thiết bị/bẫy tại ${coord(target)}; vùng xanh lục thể hiện vùng liên quan nếu mô tả có bán kính.`;
+  else if(isLine)desc=`Đường tím từ E5 đến ${coord(target)} là đường tác động.`;
+  else if(radius)desc=`Tâm vùng ảnh hưởng tại ${coord(target)}; các ô vàng/đỏ nằm trong bán kính ${radius} Hex.`;
+  else desc=`Mục tiêu đơn tại ${coord(target)}${isLock?' — hiệu ứng khống chế/giảm di chuyển được đánh dấu đỏ.':''}.`;
+  status.textContent=desc;
+ }
+ $('hexReset').onclick=()=>{target={...caster};draw()};
+ draw();
 }
 
 function renderRules(){let groups=[];let current=null;for(let row of DATA.rules){let cells=row.filter(x=>x!==null&&x!=='');if(!cells.length)continue;if(/^\d+\./.test(cells[0])||/^\d+\./.test(cells[0])){current={title:cells[0],rows:[]};groups.push(current)}else if(current){current.rows.push(cells)}else{current={title:'Thông tin',rows:[cells]};groups.push(current)}}$('rulesContent').innerHTML=groups.map(g=>`<div class="rule"><h3>${esc(g.title)}</h3>${g.rows.map(r=>`<p>${r.map((v,i)=>i===0?`<b>${esc(v)}</b>`:esc(v)).join(' — ')}</p>`).join('')}</div>`).join('');}
