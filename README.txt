@@ -1,8 +1,8 @@
-FGO BR - Live Hex Skill/NP Effects
+FGO BR - GitHub Pages
 
-Replace the current GitHub Pages index.html with this file.
-Open any Servant Skill/NP preview, select a target Hex, then press "Phát effect".
+1. Giai nen FGO_BR_GitHub.zip.
+2. Mo repository GitHub cua ban.
+3. Tai thu muc goc (root) cua repository, thay the file index.html cu bang index.html trong goi nay.
+4. Commit changes va cho GitHub Pages cap nhat.
 
-The preview now plays a visible animated effect on the Hex board:
-fire, lightning, poison/mist, summon, shadow, holy/light, dash/line, or magic pulse.
-This is visual-only and does not resolve combat damage or movement.
+Goi nay chua file index.html da chinh sua. Hay giu cac file tai nguyen khac cua repository neu du an cua ban dang su dung chung.
